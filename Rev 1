@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NEC Practice Portal - Instructor View</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; background: #f4f4f9; }
+        .header { text-align: center; border-bottom: 3px solid #2c3e50; margin-bottom: 30px; }
+        .question-card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .question-text { font-size: 1.4em; font-weight: bold; color: #2c3e50; margin-bottom: 20px; }
+        .options { list-style: none; padding: 0; }
+        .option-item { background: #ecf0f1; margin: 10px 0; padding: 15px; border-radius: 5px; cursor: pointer; transition: 0.3s; font-size: 1.1em; }
+        .option-item:hover { background: #d5dbdb; }
+        .btn { background: #2980b9; color: white; padding: 12px 25px; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; }
+        .answer-box { margin-top: 20px; padding: 15px; background: #d4edda; border-left: 5px solid #28a745; display: none; }
+        .code-ref { font-style: italic; color: #7f8c8d; display: block; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>NEC State Test Prep</h1>
+    <p>Instructor Presentation Dashboard</p>
+</div>
+
+<div id="quiz-container">
+    <div class="question-card">
+        <div class="question-text" id="q-text">Loading question...</div>
+        <div class="options" id="q-options"></div>
+        
+        <button class="btn" onclick="toggleAnswer()">Show/Hide Answer</button>
+        <button class="btn" style="background:#7f8c8d" onclick="nextQuestion()">Next Question →</button>
+
+        <div class="answer-box" id="answer-box">
+            <strong>Correct Answer:</strong> <span id="correct-ans"></span>
+            <span class="code-ref" id="code-ref"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "What is the maximum number of disconnects allowed for a single service?",
+            options: ["Two", "Four", "Six", "Eight"],
+            answer: "Six",
+            ref: "NEC Article 230.71(A)"
+        },
+        {
+            q: "A 125-volt, single-phase, 15- or 20-ampere receptacle installed in a bathroom must have:",
+            options: ["AFCI Protection", "GFCI Protection", "Both AFCI and GFCI", "No special protection"],
+            answer: "GFCI Protection",
+            ref: "NEC Article 210.8(A)(1)"
+        }
+    ];
+
+    let currentIdx = 0;
+
+    function loadQuestion() {
+        const q = questions[currentIdx];
+        document.getElementById('q-text').innerText = q.q;
+        document.getElementById('answer-box').style.display = 'none';
+        document.getElementById('correct-ans').innerText = q.answer;
+        document.getElementById('code-ref').innerText = "Reference: " + q.ref;
+        
+        const optContainer = document.getElementById('q-options');
+        optContainer.innerHTML = '';
+        q.options.forEach(opt => {
+            const div = document.createElement('div');
+            div.className = 'option-item';
+            div.innerText = opt;
+            optContainer.appendChild(div);
+        });
+    }
+
+    function toggleAnswer() {
+        const box = document.getElementById('answer-box');
+        box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function nextQuestion() {
+        currentIdx = (currentIdx + 1) % questions.length;
+        loadQuestion();
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
